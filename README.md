@@ -1,58 +1,227 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Technical Test — Programmer Laravel & Filament
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+**Durasi:** 60–90 menit
+**Level:** Junior – Middle
+**Stack:** Laravel, Filament, Livewire, Alpine.js, MySQL/MariaDB
 
-## About Laravel
+See [`prd.md`](./prd.md) for the structured requirements breakdown.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Studi Kasus
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+Buat aplikasi sederhana untuk mengelola **Data Produk** dan **Data Customer** menggunakan Laravel dan Filament.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+---
 
-## Learning Laravel
+## BAGIAN 1 — Database & Laravel
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+Buat migration dan model untuk:
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+### 1. Products
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+| Field      | Type           |
+| ---------- | -------------- |
+| id         | bigint         |
+| code       | string, unique |
+| name       | string         |
+| price      | decimal        |
+| stock      | integer        |
+| is_active  | boolean        |
+| timestamps |                |
 
-## Agentic Development
+### 2. Customers
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+| Field      | Type             |
+| ---------- | ---------------- |
+| id         | bigint           |
+| code       | string, unique   |
+| name       | string           |
+| phone      | string, nullable |
+| address    | text, nullable   |
+| is_active  | boolean          |
+| timestamps |                  |
 
-```bash
-composer require laravel/boost --dev
+Buat:
 
-php artisan boost:install
+- Migration
+- Model
+- Seeder minimal 10 data product
+- Seeder minimal 5 data customer
+
+---
+
+## BAGIAN 2 — Filament
+
+Buat Filament Resource untuk Product.
+
+Pada halaman list Product, tampilkan:
+
+- Code
+- Name
+- Price
+- Stock
+- Status
+- Created At
+
+Tambahkan:
+
+- Search berdasarkan Code dan Name
+- Filter berdasarkan Status Active/Inactive
+- Filter produk dengan stock = 0
+- Sorting berdasarkan Name dan Price
+
+Pada form Product:
+
+- Code → wajib diisi dan unique
+- Name → wajib diisi
+- Price → wajib diisi, numeric, dan view di table column harus **Rp** (tidak boleh IDR)
+- Stock → wajib diisi, integer, minimal 0
+- Is Active → boolean
+
+---
+
+## BAGIAN 3 — Customer Resource
+
+Buat Filament Resource untuk Customer.
+
+**Form:**
+
+- Code
+- Name
+- Phone
+- Address
+- Is Active
+
+**Table:**
+
+- Code
+- Name
+- Phone
+- Status
+
+Tambahkan:
+
+- Search Code dan Name
+- Filter Active/Inactive
+
+---
+
+## BAGIAN 4 — Livewire
+
+Buat sebuah komponen Livewire sederhana: **Product Stock**
+
+Tampilkan:
+
+```
+Total Product : 10
+Total Stock   : 350
+Stock Habis   : 2
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+Nilai tersebut harus diambil dari database, bukan ditulis secara hardcode.
 
-## Contributing
+Tambahkan tombol **Refresh** yang dapat melakukan refresh data.
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+---
 
-## Code of Conduct
+## BAGIAN 5 — Alpine.js
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+Pada halaman Product, buat interaksi sederhana menggunakan Alpine.js.
 
-## Security Vulnerabilities
+Contoh:
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+```
+[ Show Stock Information ]
+Total Stock : 350
+Stock Habis : 2
+```
 
-## License
+Ketika tombol diklik, informasi tersebut:
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+- muncul jika sebelumnya hidden
+- hilang jika diklik kembali
+
+Tidak perlu menggunakan AJAX.
+
+---
+
+## BAGIAN 6 — Business Logic Sederhana
+
+Tambahkan action pada Product: **"Deactivate"**
+
+- Jika stock Product masih lebih dari 0 → _"Product masih memiliki stock. Product tidak dapat dinonaktifkan."_
+- Jika stock = 0 → _"Product berhasil dinonaktifkan."_
+
+Status `is_active` harus berubah sesuai kondisi tersebut.
+
+---
+
+## BAGIAN 7 — Pertanyaan Singkat
+
+Jawab dengan singkat.
+
+1. Apa perbedaan `Model::get();` dengan `Model::first();`
+2. Apa fungsi `php artisan migrate`
+3. Apa fungsi Eloquent Relationship? Berikan contoh sederhana.
+4. Apa fungsi Livewire dalam aplikasi Laravel?
+5. Apa fungsi Alpine.js?
+6. Apa kegunaan Git Branch?
+7. Jika aplikasi Laravel menampilkan `SQLSTATE[HY000] [1045] Access denied for user`, apa yang pertama kali Anda periksa?
+
+### Jawaban
+
+1. **`Model::get()` vs `Model::first()`**
+   `get()` mengeksekusi query dan mengembalikan seluruh baris hasil sebagai `Collection` (bisa 0, 1, atau banyak record). `first()` mengembalikan hanya satu record pertama yang cocok sebagai instance Model tunggal (atau `null` jika tidak ada), dan secara internal menambahkan `LIMIT 1` sehingga lebih efisien saat hanya butuh satu data.
+
+2. **Fungsi `php artisan migrate`**
+   Menjalankan seluruh file migration yang belum dieksekusi di folder `database/migrations`, sehingga struktur skema database (tabel, kolom, index, foreign key) dibuat/diperbarui sesuai definisi migration secara konsisten dan terversi, tanpa perlu membuat tabel secara manual lewat SQL.
+
+3. **Fungsi Eloquent Relationship**
+   Digunakan untuk mendefinisikan dan mengakses relasi antar tabel (one-to-one, one-to-many, many-to-many, dsb) langsung lewat method di Model, sehingga query join menjadi lebih ekspresif dan mudah dibaca. Contoh sederhana:
+
+    ```php
+    // Product.php
+    public function category()
+    {
+        return $this->belongsTo(Category::class);
+    }
+
+    // Category.php
+    public function products()
+    {
+        return $this->hasMany(Product::class);
+    }
+
+    // penggunaan
+    $product->category->name;      // ambil nama kategori dari sebuah produk
+    $category->products;           // ambil semua produk dalam kategori tersebut
+    ```
+
+4. **Fungsi Livewire dalam aplikasi Laravel**
+   Livewire memungkinkan pembuatan komponen UI yang interaktif dan reaktif menggunakan PHP di sisi server, tanpa perlu menulis JavaScript/AJAX manual. Perubahan state di server otomatis merender ulang bagian HTML yang relevan lewat request AJAX yang di-handle otomatis oleh Livewire, cocok untuk fitur seperti live search, form dinamis, atau widget yang butuh update data seperti komponen "Product Stock".
+
+5. **Fungsi Alpine.js**
+   Alpine.js adalah library JavaScript ringan untuk menambahkan interaktivitas sederhana langsung di HTML (mirip Vue versi minimal), seperti toggle show/hide, dropdown, modal, atau tab, tanpa perlu build tools atau framework JS yang berat. Cocok untuk interaksi UI murni di sisi client yang tidak memerlukan komunikasi ke server.
+
+6. **Kegunaan Git Branch**
+   Branch memungkinkan pengembangan fitur, perbaikan bug, atau eksperimen dilakukan secara terpisah dari kode utama (misalnya `main`/`master`), sehingga beberapa developer bisa bekerja paralel tanpa saling menimpa perubahan. Branch juga memudahkan proses code review lewat pull request dan menjaga branch utama tetap stabil sebelum perubahan digabungkan (merge).
+
+7. **`SQLSTATE[HY000] [1045] Access denied for user`**
+   Yang pertama kali diperiksa adalah konfigurasi koneksi database di file `.env` — khususnya `DB_USERNAME`, `DB_PASSWORD`, `DB_HOST`, dan `DB_DATABASE` — untuk memastikan kredensialnya benar dan sesuai dengan user yang terdaftar di MySQL/MariaDB, lalu pastikan juga `php artisan config:clear` sudah dijalankan (karena Laravel bisa meng-cache config lama) dan user tersebut punya privilege ke database yang dituju.
+
+---
+
+## BONUS
+
+Jika masih memiliki waktu, tambahkan:
+
+**Product Category**
+
+Buat: `categories` — `id`, `name`
+
+Relasi: `Category 1 ---- * Product`
+
+Kemudian tampilkan Category pada Product Resource menggunakan Select.
+
+---
+
+_Selamat mengerjakan. Kandidat tidak wajib menyelesaikan seluruh soal — kerjakan sesuai waktu yang tersedia dan fokus pada kualitas struktur kode._
