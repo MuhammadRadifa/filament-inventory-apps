@@ -1,0 +1,14 @@
+.git
+.github
+.env
+.env.*
+!.env.example
+.idea
+.vscode
+.zed
+.phpunit.result.cache
+node_modules
+vendor
+public/build
+public/hot
+storage/logs
